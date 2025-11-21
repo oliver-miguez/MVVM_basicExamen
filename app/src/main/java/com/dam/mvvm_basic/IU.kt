@@ -103,6 +103,9 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
     // variable para el color del boton usado en el LaunchedEffect
     var _color by remember { mutableStateOf(enum_color.color) }
 
+    val contador = miViewModel.contador.collectAsState().value // Observa el valor de la cuenta atras
+
+
     // cremos el efecto de parpadear con Launchedffect
     // mientras el estado es INICIO el boton start parpadea
     // si cambia _activo, el LaunchedEffect se inicia o se para
@@ -128,6 +131,7 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoActual.value.name}")
             miViewModel.crearRandom()
+            miViewModel.cuentaAtras()
         },
         modifier = Modifier
             .size((100).dp, (40).dp)
@@ -135,4 +139,7 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
+    Text(
+        text = "Cuenta Atras: $contador"
+    )
 }

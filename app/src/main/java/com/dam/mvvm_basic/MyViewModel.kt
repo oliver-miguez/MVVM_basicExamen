@@ -36,7 +36,9 @@ class MyViewModel(): ViewModel() {
         viewModelScope.launch {
             while(contador.value > 0){
                 contador.value -= 1
+                delay(1000)
             }
+            reiniciarCuentaAtras()
         }
     }
 
