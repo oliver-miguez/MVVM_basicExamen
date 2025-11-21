@@ -1,6 +1,7 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.toLowerCase
 import androidx.compose.ui.text.toUpperCase
 import androidx.lifecycle.ViewModel
@@ -23,7 +24,9 @@ object MyViewModel: ViewModel() {
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
-    var textoAuxiliar = MutableStateFlow<String>("")
+
+    val estadosAuxiliares = MutableStateFlow<EstadosAuxiliares>(EstadosAuxiliares.AUX1)
+
     // inicializamos variables cuando instanciamos
     init {
         // estado inicial
@@ -81,18 +84,49 @@ object MyViewModel: ViewModel() {
             // los recorremos
             var estadoAux = EstadosAuxiliares.AUX1
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            Log.d(TAG_LOG, "mensaje (corutina): ${normal(msg)}")
             delay(1500)
             estadoAux = EstadosAuxiliares.AUX2
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            Log.d(TAG_LOG, "mensaje (corutina): ${aMayuscula(msg)}")
 
             delay(1500)
             estadoAux = EstadosAuxiliares.AUX3
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
-            Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+            Log.d(TAG_LOG, "mensaje (corutina): ${aMinusculoa(msg)}")
 
             delay(1500)
         }
     }
+    fun aMayuscula( msg:String ):String{
+        var nuevo = ""
+            if (msg == "Fallo"){
+                nuevo = "FALLO"
+                return nuevo
+            }else if(msg == "Ganador"){
+                nuevo = "GANADOR"
+                return nuevo
+            }
+            else{
+                return "null"
+            }
+        }
+
+    fun aMinusculoa(msg:String):String {
+        var nuevo = ""
+        if (msg == "Fallo"){
+            nuevo = "fallo"
+            return nuevo
+        }else if(msg == "Ganador"){
+            nuevo = "ganador"
+            return nuevo
+        }
+        else{
+            return "null"
+        }
+    }
+    fun normal(msg:String): String{
+        return msg
+    }
 }
+
