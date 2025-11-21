@@ -22,6 +22,8 @@ class MyViewModel(): ViewModel() {
     var _numbers = MutableStateFlow(0)
 
     var contador = MutableStateFlow<Int>(5) // valor para la cuenta atras
+    var textoDerrota = MutableStateFlow<String>("")
+
 
     // inicializamos variables cuando instanciamos
     init {
@@ -33,6 +35,8 @@ class MyViewModel(): ViewModel() {
      * Crea una cuenta atras
      */
     fun cuentaAtras(){
+        Log.d(TAG_LOG,"Cuenta atras iniciada")
+        textoDerrota.value = ""
         viewModelScope.launch {
             while(contador.value > 0){
                 contador.value -= 1
@@ -46,7 +50,10 @@ class MyViewModel(): ViewModel() {
      * Reinicia la cuenta atras
      */
     fun reiniciarCuentaAtras(){
+        Log.d(TAG_LOG,"Reiniciando , el tiempo se acabo")
         contador.value = 5
+        estadoActual.value = Estados.INICIO
+        textoDerrota.value = "El tiempo se ha agotado, DERROTA"
     }
 
 
@@ -81,6 +88,10 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "GANAMOS - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Ganador")
+
+            reiniciarCuentaAtras() // reinicia la cuenta atras
+
+
             true
         } else {
             Log.d(TAG_LOG, "no es correcto")
@@ -88,6 +99,11 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "otro intento - Estado: ${estadoActual.value}")
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Fallo")
+
+            reiniciarCuentaAtras()
+
+            estadoActual.value = Estados.INICIO
+
             false
         }
     }

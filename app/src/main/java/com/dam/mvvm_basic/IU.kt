@@ -104,7 +104,7 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
     var _color by remember { mutableStateOf(enum_color.color) }
 
     val contador = miViewModel.contador.collectAsState().value // Observa el valor de la cuenta atras
-
+    val textoDerrotaTiempo = miViewModel.textoDerrota.collectAsState().value
 
     // cremos el efecto de parpadear con Launchedffect
     // mientras el estado es INICIO el boton start parpadea
@@ -140,6 +140,6 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
     Text(
-        text = "Cuenta Atras: $contador"
+        text = "Cuenta Atras: $contador: $textoDerrotaTiempo"
     )
 }
