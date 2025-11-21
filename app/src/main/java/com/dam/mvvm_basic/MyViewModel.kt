@@ -21,11 +21,32 @@ class MyViewModel(): ViewModel() {
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
 
+    var contador = MutableStateFlow<Int>(5) // valor para la cuenta atras
+
     // inicializamos variables cuando instanciamos
     init {
         // estado inicial
         Log.d(TAG_LOG, "Inicializamos ViewModel - Estado: ${estadoActual.value}")
     }
+
+    /**
+     * Crea una cuenta atras
+     */
+    fun cuentaAtras(){
+        viewModelScope.launch {
+            while(contador.value > 0){
+                contador.value -= 1
+            }
+        }
+    }
+
+    /**
+     * Reinicia la cuenta atras
+     */
+    fun reiniciarCuentaAtras(){
+        contador.value = 5
+    }
+
 
     /**
      * crear entero random
