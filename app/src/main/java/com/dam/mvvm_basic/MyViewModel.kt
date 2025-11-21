@@ -1,11 +1,13 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.material3.contentColorFor
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlin.concurrent.timer
 
 class MyViewModel(): ViewModel() {
 
@@ -21,9 +23,10 @@ class MyViewModel(): ViewModel() {
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
 
-    var contador = MutableStateFlow<Int>(5) // valor para la cuenta atras
-    var textoDerrota = MutableStateFlow<String>("")
+    val contador = MutableStateFlow<Int>(5) // valor para la cuenta atras
+    val textoDerrota = MutableStateFlow<String>("")
 
+    val textoVictoria = MutableStateFlow<String>("")
 
     // inicializamos variables cuando instanciamos
     init {
@@ -50,11 +53,10 @@ class MyViewModel(): ViewModel() {
      * Reinicia la cuenta atras
      */
     fun reiniciarCuentaAtras(){
-        Log.d(TAG_LOG,"Reiniciando , el tiempo se acabo")
         contador.value = 5
         estadoActual.value = Estados.INICIO
-        textoDerrota.value = "El tiempo se ha agotado, DERROTA"
     }
+
 
 
     /**
@@ -89,9 +91,6 @@ class MyViewModel(): ViewModel() {
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Ganador")
 
-            reiniciarCuentaAtras() // reinicia la cuenta atras
-
-
             true
         } else {
             Log.d(TAG_LOG, "no es correcto")
@@ -100,10 +99,8 @@ class MyViewModel(): ViewModel() {
             //lanzamos estados auxiliares en paralelo
             estadosAuxiliares("Fallo")
 
-            reiniciarCuentaAtras()
-
             estadoActual.value = Estados.INICIO
-
+            contador.value = 5
             false
         }
     }
