@@ -136,3 +136,4 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
 }
+

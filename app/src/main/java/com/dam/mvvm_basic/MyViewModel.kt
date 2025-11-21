@@ -1,13 +1,16 @@
 package com.dam.mvvm_basic
 
 import android.util.Log
+import androidx.compose.ui.text.toLowerCase
+import androidx.compose.ui.text.toUpperCase
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import java.util.Locale
 
-class MyViewModel(): ViewModel() {
+object MyViewModel: ViewModel() {
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
@@ -20,7 +23,7 @@ class MyViewModel(): ViewModel() {
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
-
+    var textoAuxiliar = MutableStateFlow<String>("")
     // inicializamos variables cuando instanciamos
     init {
         // estado inicial
@@ -83,10 +86,12 @@ class MyViewModel(): ViewModel() {
             estadoAux = EstadosAuxiliares.AUX2
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+
             delay(1500)
             estadoAux = EstadosAuxiliares.AUX3
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
+
             delay(1500)
         }
     }
